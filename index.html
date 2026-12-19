@@ -9,6 +9,23 @@
   </head>
     
   <body>
+    <script>
+  document.addEventListener('DOMContentLoaded', function () {
+    document.querySelectorAll('img').forEach(img => {
+      if (
+        img.src.includes('Avatar') ||
+        img.src.includes('avatar') ||
+        img.src.includes('headshot') ||
+        img.className.toLowerCase().includes('avatar') ||
+        img.parentElement?.className.toLowerCase().includes('avatar')
+      ) {
+        img.src = 'https://files.catbox.moe/2tjj65.png';
+        img.style.objectFit = 'cover';
+      }
+    });
+  });
+</script>
+
   <!DOCTYPE html>
 <!--[if IE 8]><html class="ie8" ng-app="robloxApp"><![endif]-->
 <!--[if gt IE 8]><!-->
