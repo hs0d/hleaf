@@ -1,0 +1,39 @@
+.icon-logo,
+.icon-logo-r,
+.icon-logo-r-white,
+.navbar-brand,
+.roblox-logo {
+  background-image: url("https://files.catbox.moe/0a4s85.png") !important;
+  background-size: contain !important;
+  background-repeat: no-repeat !important;
+  background-position: center !important;
+}
+/* Wipe out any image or sprite inside the top-left navbar */
+.navbar-header img,
+.navbar-brand img,
+.navbar-header span,
+.navbar-brand span,
+[class*="logo-r"] {
+  display: none !important;
+  opacity: 0 !important;
+  background-image: none !important;
+}
+.navbar-brand,
+.navbar-header a {
+  width: 28px !important;
+  height: 28px !important;
+  min-width: 28px !important;
+  margin-top: 6px !important;
+  display: inline-block !important;
+}
+.navbar-brand,
+.navbar-header a {
+  width: 28px !important;
+  height: 28px !important;
+  max-width: 28px !important;
+  max-height: 28px !important;
+  min-width: 28px !important;
+  background-size: 24px 24px !important;
+  margin-top: 6px !important;
+  display: inline-block !important;
+}
