@@ -1570,43 +1570,49 @@ function checkRobloxInstall() {
 </body>
     <script>
   document.addEventListener('DOMContentLoaded', function () {
-    const SMALL_ICON = "https://files.catbox.moe/7jys8q.png";
-    const BIG_LOGO = "https://files.catbox.moe/qmf5op.png";
+    const SMALL_ICON = "https://catbox.moe";
+    const BIG_LOGO = "https://catbox.moe";
 
-    // 1. Update browser tab title & favicon
+    // 1. Update browser tab title & favicon to the square "h" icon
     document.title = document.title.replace(/roblox/gi, 'hleaf');
-    let hasIcon = false;
     document.querySelectorAll('link[rel*="icon"]').forEach(link => {
       link.href = SMALL_ICON;
-      hasIcon = true;
-    });
-    if (!hasIcon) {
-      const iconLink = document.createElement('link');
-      iconLink.rel = 'icon';
-      iconLink.type = 'image/png';
-      iconLink.href = SMALL_ICON;
-      document.head.appendChild(iconLink);
-    }
-
-    // 2. Replace any <img> tags showing Roblox logos
-    document.querySelectorAll('img').forEach(img => {
-      const info = (img.src + ' ' + img.alt + ' ' + img.className).toLowerCase();
-      if (info.includes('logo') || info.includes('roblox')) {
-        img.src = (img.width > 90 || img.naturalWidth > 90) ? BIG_LOGO : SMALL_ICON;
-        img.style.objectFit = 'contain';
-      }
     });
 
-    // 3. Replace CSS background-image logos (top-left icon & center banner)
-    document.querySelectorAll('[class*="logo"], .navbar-brand').forEach(el => {
-      const isSmall = el.offsetWidth > 0 && el.offsetWidth <= 70;
-      el.style.setProperty('background-image', `url("${isSmall ? SMALL_ICON : BIG_LOGO}")`, 'important');
-      el.style.setProperty('background-size', 'contain', 'important');
+    // 2. Fix top-left navbar icon -> use the square "h" icon
+    document.querySelectorAll('header img, nav img, .navbar img, [class*="navbar"] img').forEach(img => {
+      img.src = SMALL_ICON;
+      img.style.width = '30px';
+      img.style.height = '30px';
+      img.style.objectFit = 'contain';
+    });
+    document.querySelectorAll('header [class*="logo"], nav [class*="logo"], .navbar-brand').forEach(el => {
+      el.style.setProperty('background-image', `url("${SMALL_ICON}")`, 'important');
+      el.style.setProperty('background-size', '28px 28px', 'important');
       el.style.setProperty('background-repeat', 'no-repeat', 'important');
       el.style.setProperty('background-position', 'center', 'important');
     });
 
-    // 4. Replace remaining visible "Roblox" text on the page with "hleaf"
+    // 3. Replace the big red ROBLOX logo (whether it's an <svg>, <img>, or background div)
+    document.querySelectorAll('svg, img, div, span, a').forEach(el => {
+      const rect = el.getBoundingClientRect();
+      const info = ((el.id || '') + ' ' + (typeof el.className === 'string' ? el.className : '') + ' ' + (el.getAttribute('alt') || '')).toLowerCase();
+
+      // Target the big center logo in the upper-left hero area
+      const isBigLogo =
+        (el.tagName === 'SVG' && rect.width > 180 && rect.top < 350) ||
+        ((info.includes('logo') || info.includes('roblox')) && rect.width > 120 && rect.top < 350);
+
+      if (isBigLogo) {
+        const replacement = document.createElement('img');
+        replacement.src = BIG_LOGO;
+        replacement.alt = 'hleaf';
+        replacement.style.cssText = 'width: 310px; max-width: 85%; height: auto; display: block; margin: 0 auto 10px auto; object-fit: contain;';
+        el.replaceWith(replacement);
+      }
+    });
+
+    // 4. Replace remaining visible "Roblox" text with "hleaf"
     const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null, false);
     let node;
     while ((node = walker.nextNode())) {
@@ -1616,5 +1622,3 @@ function checkRobloxInstall() {
     }
   });
 </script>
-
-</html>
