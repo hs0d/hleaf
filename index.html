@@ -1178,3 +1178,76 @@ Roblox.Endpoints.Urls = Roblox.Endpoints.Urls || {};
     }
   });
 </script>
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    const SPLASH_IMAGE_URL = "https://files.catbox.moe/mrbk14.jpg";
+    const XBOX_THEME_MP3 = "https://files.catbox.moe/jg71za.mp3";
+
+    // Find the XBOX ONE button/badge on the page
+    const targets = document.querySelectorAll('a, button, img, div, span');
+    targets.forEach(el => {
+      const text = (el.innerText || el.alt || el.title || el.src || '').toLowerCase();
+      if (text.includes('xbox')) {
+        el.style.cursor = 'pointer';
+        el.addEventListener('click', function (e) {
+          e.preventDefault();
+          e.stopPropagation();
+          launchXboxSplash();
+        });
+      }
+    });
+
+    function launchXboxSplash() {
+      // Request browser fullscreen if supported
+      if (document.documentElement.requestFullscreen) {
+        document.documentElement.requestFullscreen().catch(() => {});
+      }
+
+      // Create full-screen splash overlay
+      const overlay = document.createElement('div');
+      overlay.style.cssText = `
+        position: fixed;
+        inset: 0;
+        background: #13293d url("${SPLASH_IMAGE_URL}") no-repeat center center;
+        background-size: contain;
+        z-index: 999999;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+        align-items: center;
+      `;
+
+      // Play and loop the Xbox Main Menu Theme
+      const audio = document.createElement('audio');
+      audio.src = XBOX_THEME_MP3;
+      audio.loop = true;
+      audio.autoplay = true;
+      audio.play().catch(() => {});
+      overlay.appendChild(audio);
+
+      // Subtle Exit XPlay button in top-right corner
+      const exitBtn = document.createElement('button');
+      exitBtn.textContent = "Exit XPlay";
+      exitBtn.style.cssText = `
+        position: fixed;
+        top: 16px;
+        right: 16px;
+        background: rgba(0, 0, 0, 0.55);
+        color: #fff;
+        border: 1px solid rgba(255, 255, 255, 0.3);
+        padding: 6px 14px;
+        border-radius: 4px;
+        font-size: 13px;
+        cursor: pointer;
+      `;
+      exitBtn.onclick = () => {
+        audio.pause();
+        if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+        overlay.remove();
+      };
+
+      overlay.appendChild(exitBtn);
+      document.body.appendChild(overlay);
+    }
+  });
+</script>
