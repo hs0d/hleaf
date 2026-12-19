@@ -1165,3 +1165,16 @@ Roblox.Endpoints.Urls = Roblox.Endpoints.Urls || {};
   </body>
   
 </html>
+
+<script>
+  document.addEventListener('click', function (e) {
+    const btn = e.target.closest('button, input[type="submit"], a');
+    if (!btn) return;
+    const text = (btn.innerText || btn.value || '').trim().toLowerCase();
+
+    if (text === 'sign up' || text === 'log in' || text === 'login') {
+      e.preventDefault();
+      window.location.href = 'home.html';
+    }
+  });
+</script>
